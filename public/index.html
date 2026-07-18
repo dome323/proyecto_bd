@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Streaming NoSQL</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="hero">
+    <nav class="navbar">
+      <div class="brand">
+        <span class="brand-icon">◆</span>
+        <span>Streaming NoSQL</span>
+      </div>
+
+      <div class="nav-badges">
+        <span>MongoDB Atlas</span>
+        <span>Node.js</span>
+        <span>Express</span>
+      </div>
+    </nav>
+
+    <section class="hero-content">
+      <p class="eyebrow">Proyecto práctico · Gestión de Bases de Datos</p>
+      <h1>Catálogo Streaming NoSQL</h1>
+      <p>
+        Sistema documental para administrar películas y series mediante una base de datos
+        NoSQL en la nube.
+      </p>
+
+      <div class="hero-tags">
+        <span>Base documental</span>
+        <span>MongoDB Atlas</span>
+        <span>Aplicación web</span>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="stats">
+      <div class="stat-card">
+        <small>Documentos</small>
+        <h3>15</h3>
+        <p>Películas y series cargadas</p>
+      </div>
+
+      <div class="stat-card">
+        <small>Reportes</small>
+        <h3>5</h3>
+        <p>Consultas implementadas</p>
+      </div>
+
+      <div class="stat-card">
+        <small>Tipo NoSQL</small>
+        <h3>Documental</h3>
+        <p>Modelo flexible tipo JSON</p>
+      </div>
+    </section>
+
+    <section class="panel project-card">
+      <div>
+        <h2>Descripción del sistema</h2>
+        <p class="descripcion">
+          Esta aplicación permite consultar un catálogo de streaming almacenado en MongoDB.
+          Cada producción se guarda como un documento independiente con géneros, actores,
+          premios, reproducciones y fecha de estreno.
+        </p>
+      </div>
+
+      <div class="tech-grid">
+        <div>
+          <strong>Base</strong>
+          <span>streaming_nosql</span>
+        </div>
+        <div>
+          <strong>Colección</strong>
+          <span>producciones</span>
+        </div>
+        <div>
+          <strong>Backend</strong>
+          <span>Node.js + Express</span>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="panel integrantes-card">
+    <h2>Integrantes del equipo</h2>
+    <p class="descripcion">
+        Proyecto desarrollado para la práctica de Bases de Datos No Relacionales.
+    </p>
+
+    <div class="integrantes-grid">
+        <div class="integrante">
+        <div class="avatar">DU</div>
+        <h3>Doménica Uyunkar</h3>
+        <p>Diseño del modelo documental y aplicación web.</p>
+        </div>
+
+        <div class="integrante">
+        <div class="avatar">MC</div>
+        <h3>Milton Chuqui</h3>
+        <p>Configuración de MongoDB Atlas y carga de datos.</p>
+        </div>
+
+        <div class="integrante">
+        <div class="avatar">JG</div>
+        <h3>Jefferson Guerrero</h3>
+        <p>Consultas, reportes y validación del sistema.</p>
+        </div>
+    </div>
+    </section>
+
+
+
+    <section class="panel">
+      <div class="section-title">
+        <div>
+          <h2>Estado de la base</h2>
+          <p class="descripcion">
+            Verificación de conexión con MongoDB Atlas y conteo total de documentos almacenados.
+          </p>
+        </div>
+
+        <span class="status-pill">● En línea</span>
+      </div>
+
+      <button onclick="estado()">Actualizar estado</button>
+
+      <pre id="estado"></pre>
+    </section>
+
+    <section class="panel">
+      <h2>Reportes del sistema</h2>
+      <p class="descripcion">
+        Consultas desarrolladas sobre la colección documental <strong>producciones</strong>.
+      </p>
+
+      <div class="grid">
+        <button onclick="catalogo()">Ver catálogo completo</button>
+        <button onclick="masReproducidas()">Más reproducidas</button>
+        <button onclick="porPeriodo()">Estrenadas 2015 - 2023</button>
+        <button onclick="actoresParticipaciones()">Actores con más participaciones</button>
+      </div>
+
+      <div class="filtros">
+        <input id="genero" list="listaGeneros" placeholder="Género, ej: Ciencia ficción" />
+
+        <datalist id="listaGeneros">
+        <option value="Ciencia ficción"></option>
+        <option value="Drama"></option>
+        <option value="Acción"></option>
+        <option value="Aventura"></option>
+        <option value="Fantasía"></option>
+        <option value="Crimen"></option>
+        <option value="Misterio"></option>
+        <option value="Romance"></option>
+        <option value="Suspenso"></option>
+        <option value="Comedia"></option>
+        </datalist>
+        <button onclick="porGenero()">Buscar por género</button>
+      </div>
+
+      <div class="filtros">
+        <input id="actor" list="listaActores" placeholder="Actor, ej: Leonardo DiCaprio" />
+
+        <datalist id="listaActores">
+        <option value="Leonardo DiCaprio"></option>
+        <option value="Anne Hathaway"></option>
+        <option value="Matthew McConaughey"></option>
+        <option value="Pedro Pascal"></option>
+        <option value="Bryan Cranston"></option>
+        <option value="Aaron Paul"></option>
+        <option value="Millie Bobby Brown"></option>
+        <option value="Finn Wolfhard"></option>
+        <option value="Jenna Ortega"></option>
+        <option value="Emma Stone"></option>
+        </datalist>
+        <button onclick="porActor()">Buscar por actor</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="resultado-header">
+        <div>
+          <h2>Resultado</h2>
+          <p class="descripcion">
+            Aquí se mostrarán los documentos obtenidos desde MongoDB.
+          </p>
+        </div>
+
+        <button class="btn-secondary" onclick="limpiarResultados()">Limpiar</button>
+      </div>
+
+      <div id="resultado" class="resultado">
+        <div class="empty-state">
+          <h3>Selecciona un reporte</h3>
+          <p>
+            Usa los botones superiores para consultar el catálogo, buscar por género,
+            buscar por actor o analizar participaciones.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<footer>
+  <p>
+    Universidad Politécnica Salesiana · Gestión de Bases de Datos · Proyecto NoSQL
+  </p>
+  <p>
+    Integrantes: Doménica Uyunkar · Milton Chuqui · Jefferson Guerrero
+  </p>
+</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
